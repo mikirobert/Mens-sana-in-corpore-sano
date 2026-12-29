@@ -34,3 +34,7 @@ The site gives general advice for adults and does not replace a doctor.
 ## Authors
 
 [Miki Moraru](https://github.com/mikirobert) and [Rares Ababei](https://github.com/Rarusss) built the first version in May 2021. It is still here under the tag [`2021`](https://github.com/mikirobert/Mens-sana-in-corpore-sano/tree/2021).
+
+## License
+
+The code is under the [MIT license](LICENSE). The museum photos are in the public domain under CC0.
