@@ -162,7 +162,7 @@ function tilt(el) {
 }
 
 /** Layers read these numbers: scroll distance, pointer position and how far a section has passed. */
-function parallax(hero, title, deep) {
+function parallax(hero, deep) {
   let queued = false;
   const frame = (run) => {
     if (queued || still.matches) return;
@@ -179,11 +179,8 @@ function parallax(hero, title, deep) {
   hero.addEventListener('pointermove', (event) => {
     if (event.pointerType === 'touch') return;
     frame(() => {
-      const box = title.getBoundingClientRect();
       hero.style.setProperty('--px', ((event.clientX / innerWidth) * 2 - 1).toFixed(3));
       hero.style.setProperty('--py', ((event.clientY / innerHeight) * 2 - 1).toFixed(3));
-      title.style.setProperty('--mx', `${event.clientX - box.left}px`);
-      title.style.setProperty('--my', `${event.clientY - box.top}px`);
     });
   });
 }

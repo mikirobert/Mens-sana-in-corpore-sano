@@ -445,4 +445,4 @@ onSeen($('live'), async () => {
 /* ---- start ---- */
 applyLanguage();
 tilt($('tablet'));
-parallax(document.querySelector('.hero'), document.querySelector('h1'), $('mens'));
+parallax(document.querySelector('.hero'), $('mens'));
