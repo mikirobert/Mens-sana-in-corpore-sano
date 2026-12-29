@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mens sana in corpore sano</title>
+<meta name="description" content="Weigh yourself on a Roman steelyard and see what the evidence says about food and sleep.">
+<meta name="theme-color" content="#a3301e">
+<meta property="og:title" content="Mens sana in corpore sano">
+<meta property="og:description" content="Weigh yourself on a Roman steelyard and see what the evidence says about food and sleep.">
+<meta property="og:image" content="https://mikirobert.github.io/Mens-sana-in-corpore-sano/screenshot.jpg">
+<link rel="icon" href="img/youth.webp" type="image/webp">
+<link rel="preload" as="image" href="img/body.webp">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#who" data-t="skip">Skip to the scale</a>
+
+<header class="top">
+  <nav aria-label="Sections" data-t-label="sections">
+    <a href="#food" data-t="navFood">Food</a>
+    <a href="#errata">Errata</a>
+    <a href="#mens" data-t="navMind">Mind</a>
+  </nav>
+  <div class="tabs" role="group" aria-label="Language" data-t-label="language">
+    <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+    <button type="button" data-lang="ro" lang="ro" aria-label="Română">RO</button>
+    <i aria-hidden="true"></i>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="fresco" aria-hidden="true"></div>
+  <h1 lang="la"><span>Mens sana in</span> <span>corpore sano</span></h1>
+  <p class="lead" data-t="lead">Tell the Roman steelyard who you are and it will show if your weight suits your height.</p>
+
+  <div class="stage" id="stage">
+    <div class="beam" id="beam">
+      <img class="bar" src="img/beam.webp" width="2200" height="668" alt="">
+      <div class="marks" id="marks" aria-hidden="true">
+        <b class="zone"></b>
+        <span style="--at:18.5">18.5</span><span style="--at:25">25</span><span style="--at:30">30</span><span style="--at:40">40</span>
+      </div>
+      <div class="load">
+        <img class="chain" src="img/chain.webp" width="400" height="930" alt="">
+        <img class="chain far" src="img/chain.webp" width="400" height="930" alt="">
+        <img class="body" src="img/body.webp" width="700" height="898" alt="Marble Hercules standing in a bronze bowl" data-t-alt="altBody">
+      </div>
+      <div class="poise" id="poise" role="slider" tabindex="0" aria-label="Weight" data-t-label="dragWeight" aria-valuemin="15" aria-valuemax="45">
+        <i class="strap" aria-hidden="true"></i>
+        <img class="left" src="img/athena-left.webp" width="345" height="776" alt="" draggable="false">
+        <img class="front" src="img/athena-front.webp" width="380" height="780" alt="" draggable="false">
+        <i class="nose" aria-hidden="true"></i>
+        <em class="hint" data-t="hint">Drag me</em>
+      </div>
+    </div>
+  </div>
+
+  <div class="desk">
+    <form class="who" id="who" novalidate>
+      <p>
+        <span data-t="iAm">I am a</span>
+        <span class="pick" data-name="sex" data-label="sex"></span>
+        <span data-t="ofAge">of</span>
+        <input id="age" type="number" inputmode="numeric" value="24" aria-label="Age in years" data-t-label="ageLabel">
+        <span data-t="years">years.</span>
+        <span data-t="iAmTall">I am</span>
+        <input id="cm" type="number" inputmode="decimal" value="178" aria-label="Height in centimetres" data-t-label="cmLabel">
+        <span data-t="tallAndWeigh">cm tall and I weigh</span>
+        <input id="kg" type="number" inputmode="decimal" step="0.5" value="70" aria-label="Weight in kilograms" data-t-label="kgLabel">
+        <span>kg.</span>
+        <span data-t="mostDays">Most days I</span>
+        <span class="glue"><span class="pick" data-name="activity" data-label="activity"></span>.</span>
+        <span data-t="waistIs">My waist is</span>
+        <span class="clearable"><input id="waist" type="number" inputmode="decimal" placeholder="80" aria-label="Waist in centimetres, optional" data-t-label="waistLabel"><button type="button" class="clear" aria-label="Clear" data-t-label="clear" hidden>×</button></span>
+        <span>cm.</span>
+      </p>
+    </form>
+
+    <aside class="tablet" id="tablet" aria-labelledby="word">
+      <p class="reading"><span id="bmi" class="roll"></span>
+        <button type="button" class="tip" aria-describedby="bmi-tip"><span data-t="bmiShort">BMI</span></button>
+        <span role="tooltip" id="bmi-tip" data-t="bmiTip">Body mass index is weight divided by height squared and it can't tell muscle from fat.</span>
+      </p>
+      <p class="word" id="word" role="status"></p>
+      <ul>
+        <li id="range"></li>
+        <li id="energy"></li>
+        <li id="ratio"></li>
+      </ul>
+      <p class="note" id="note"></p>
+      <p class="row">
+        <button type="button" class="button" id="copy"><svg class="swap" viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M9 9h10v11H9zM5 15V4h10"/><path class="b" d="M5 13l5 5L20 7"/></svg><span data-t="copy">Copy my result</span></button>
+        <a class="more" href="#sources"><span data-t="sources">Sources</span><svg viewBox="0 0 24 12" aria-hidden="true"><path class="line" d="M2 6h16"/><path class="tip-arrow" d="M12 1l5 5-5 5"/></svg></a>
+      </p>
+    </aside>
+  </div>
+</section>
+
+<section class="food" id="food">
+  <div class="food-head">
+    <h2 data-t="foodTitle">The same hundred calories</h2>
+    <p data-t="foodLead">Every bar shows how much of a food it takes to reach 100 kcal. Start at the top to lose weight or at the bottom to gain it.</p>
+  </div>
+  <div class="tools">
+    <span class="clearable"><input id="find" type="text" placeholder="Find a food" aria-label="Find a food" data-t-label="find" data-t-placeholder="find" autocomplete="off"><button type="button" class="clear" aria-label="Clear" data-t-label="clear" hidden>×</button></span>
+    <button type="button" class="button" id="flip" aria-pressed="false"><svg class="swap" viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M12 4v16M6 14l6 6 6-6"/><path class="b" d="M12 20V4M6 10l6-6 6 6"/></svg><span id="flip-text"></span></button>
+  </div>
+  <ul class="foods" id="foods"></ul>
+  <p class="empty" id="empty" data-t="noFood" hidden>That food is not on the list.</p>
+  <p class="plate" id="plate" role="status"></p>
+  <div class="advice">
+    <div class="fold"><h3><button type="button" aria-expanded="false" aria-controls="gain"><span data-t="gainTitle">I need to gain weight</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7M19 9l-7 7"/></svg></button></h3>
+      <div id="gain"><div><p data-t="gainText">The NHS suggests adding 300 to 500 kcal a day and eating smaller meals more often. Cheese, nuts and seeds add a lot of energy in a small portion. See a doctor first if you lost weight without trying.</p><p><a class="more" href="https://www.nhs.uk/live-well/healthy-weight/managing-your-weight/advice-for-underweight-adults/"><span data-t="readNhs">Read the NHS advice</span><svg viewBox="0 0 24 12" aria-hidden="true"><path class="line" d="M2 6h16"/><path class="tip-arrow" d="M12 1l5 5-5 5"/></svg></a></p></div></div></div>
+    <div class="fold"><h3><button type="button" aria-expanded="false" aria-controls="lose"><span data-t="loseTitle">I want to lose weight</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7M19 9l-7 7"/></svg></button></h3>
+      <div id="lose"><div><p data-t="loseText">WHO suggests at least 400 g of fruit and vegetables a day. Keep added sugar under 50 g and salt under 5 g. Steam or boil your food instead of frying it.</p><p><a class="more" href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet"><span data-t="readWho">Read the WHO advice</span><svg viewBox="0 0 24 12" aria-hidden="true"><path class="line" d="M2 6h16"/><path class="tip-arrow" d="M12 1l5 5-5 5"/></svg></a></p></div></div></div>
+  </div>
+</section>
+
+<section class="errata" id="errata">
+  <h2 lang="la">Errata</h2>
+  <div class="errata-side">
+    <p data-t="errataLead">The 2021 version of this site gave advice that does not hold up. Here is each mistake next to the evidence.</p>
+    <p class="row"><button type="button" class="button" id="next"><span data-t="nextMistake">Next mistake</span></button> <span class="count"><span id="card-now" class="roll"></span> / <span id="card-all"></span></span></p>
+  </div>
+  <ol class="stack" id="stack"></ol>
+</section>
+
+<section class="mens" id="mens">
+  <div class="night" aria-hidden="true"></div>
+  <blockquote class="verse" id="verse">
+    <p lang="la">Orandum est ut sit mens sana in corpore sano.</p>
+    <p data-t="verse">Pray for a sound mind in a sound body.</p>
+    <footer data-t="verseBy">Juvenal wrote it in a satire about the foolish things people pray for.</footer>
+  </blockquote>
+
+  <div class="sleep">
+    <p class="say"><span data-t="wakeAt">I get up at</span> <input id="wake" type="time" value="07:00" aria-label="Time you get up" data-t-label="wakeLabel"> <span data-t="soSleep">so I should be asleep by</span> <span class="glue"><strong id="bed" class="roll"></strong>.</span></p>
+    <p data-t="sleepWhy">Sleep researchers advise adults to get seven hours or more every night.</p>
+  </div>
+
+  <div class="week">
+    <h2 data-t="weekTitle">How much did you move this week?</h2>
+    <p class="say"><strong id="minutes" class="roll"></strong> <span data-t="ofGoal">of 150 minutes</span> <svg class="done" id="done" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><path d="M15 27l8 8 15-17"/></svg></p>
+    <div class="track" aria-hidden="true"><i id="track"></i></div>
+    <div class="planner">
+      <div class="goo" id="goo">
+        <button type="button" class="plus" id="plus" aria-expanded="false" aria-label="Add movement" data-t-label="addMove"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      </div>
+      <ul class="chips" id="chips"></ul>
+    </div>
+    <label class="check"><input type="checkbox" id="strength"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M6 12.5l4 4 8-9"/></svg><span data-t="strength">I trained my muscles on two days</span></label>
+    <label class="check"><input type="checkbox" id="slept"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M6 12.5l4 4 8-9"/></svg><span data-t="slept">I slept seven hours most nights</span></label>
+    <p data-t="moveWhy">A review of 218 trials found that exercise eases depression.</p>
+    <button type="button" class="button ghost" id="reset" data-t="reset">Start a new week</button>
+  </div>
+</section>
+</main>
+
+<footer class="end">
+  <div class="makers">
+    <a href="https://github.com/mikirobert"><img src="img/athlete.webp" width="260" height="397" alt=""><span>Miki Moraru</span></a>
+    <a href="https://github.com/Rarusss"><img src="img/youth.webp" width="260" height="304" alt=""><span>Rares Ababei</span></a>
+  </div>
+  <p data-t="story">Miki and Rares built this in May 2021 and it was rebuilt in December 2026.</p>
+  <p class="live" id="live" aria-live="polite"><span class="bone"></span></p>
+  <p class="row">
+    <a class="button ghost" id="star" href="https://github.com/mikirobert/Mens-sana-in-corpore-sano"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.2 6.4 20.3l1.2-6.3L3 9.6l6.3-.8z"/></svg><span data-t="star">Star it on GitHub</span></a>
+    <a class="more" href="https://github.com/mikirobert/Mens-sana-in-corpore-sano/tree/2021"><span data-t="oldVersion">See the 2021 version</span><svg viewBox="0 0 24 12" aria-hidden="true"><path class="line" d="M2 6h16"/><path class="tip-arrow" d="M12 1l5 5-5 5"/></svg></a>
+    <a class="more" href="https://github.com/mikirobert/Mens-sana-in-corpore-sano/issues"><span data-t="report">Report a mistake</span><svg viewBox="0 0 24 12" aria-hidden="true"><path class="line" d="M2 6h16"/><path class="tip-arrow" d="M12 1l5 5-5 5"/></svg></a>
+  </p>
+  <div id="sources" tabindex="-1">
+    <h2 data-t="sources">Sources</h2>
+    <ul>
+      <li><a href="https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity" data-t="srcNice">BMI and waist: NICE guideline NG246</a></li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" data-t="srcMifflin">Energy at rest: Mifflin and St Jeor, 1990</a></li>
+      <li><a href="https://www.fao.org/4/y5686e/y5686e07.htm" data-t="srcFao">Activity levels: FAO, WHO and UNU, 2004</a></li>
+      <li><a href="https://fdc.nal.usda.gov/" data-t="srcUsda">Food energy: USDA FoodData Central</a></li>
+      <li><a href="https://www.who.int/initiatives/behealthy/physical-activity" data-t="srcMove">Movement: WHO</a></li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/26039963/" data-t="srcSleep">Sleep: AASM and Sleep Research Society, 2015</a></li>
+      <li><a href="https://www.bmj.com/content/384/bmj-2023-075847" data-t="srcBmj">Exercise and depression: BMJ, 2024</a></li>
+    </ul>
+    <p><span data-t="art">All the art is ancient and comes from the open collection of the Metropolitan Museum of Art.</span>
+      <a href="https://www.metmuseum.org/art/collection/search/247001">Hercules</a>, <a href="https://www.metmuseum.org/art/collection/search/468554">Athena</a>, <a href="https://www.metmuseum.org/art/collection/search/251192" data-t="artScale">steelyard</a>, <a href="https://www.metmuseum.org/art/collection/search/253643" data-t="artBowl">bowl</a>, <a href="https://www.metmuseum.org/art/collection/search/247008" data-t="artRed">red wall</a>, <a href="https://www.metmuseum.org/art/collection/search/250939" data-t="artBlack">black wall</a>, <a href="https://www.metmuseum.org/art/collection/search/248579" data-t="artHead1">first head</a>, <a href="https://www.metmuseum.org/art/collection/search/249049" data-t="artHead2">second head</a>.</p>
+    <p data-t="disclaimer">This is general advice for adults who are not pregnant and it does not replace a doctor. Your numbers never leave this browser.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="gooey"><feGaussianBlur in="SourceGraphic" stdDeviation="9"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter></svg>
+
+<script src="calc.js"></script>
+<script src="en.js"></script>
+<script src="ro.js"></script>
+<script src="motion.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
